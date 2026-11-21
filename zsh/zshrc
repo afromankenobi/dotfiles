@@ -138,7 +138,7 @@ eval "$(atuin init zsh)"
 # eval "$(saml2aws --completion-script-zsh)"
 
 # 1Password plugin
-source $HOME/.config/op/plugins.sh
+# source $HOME/.config/op/plugins.sh
 
 #------------------------------------------------------------------------------
 # ALIASES
@@ -149,6 +149,17 @@ source $HOME/.config/op/plugins.sh
 # alias cp=xcp
 # alias find=fd
 
+# Autoload local functions
+fpath=($HOME/.local/share/zsh/site-functions $fpath)
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=($HOME/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+
+export PATH="$PATH:/opt/homebrew/opt/curl/bin"
+
 #------------------------------------------------------------------------------
 # LOCAL CONFIGURATION
 #------------------------------------------------------------------------------
@@ -158,12 +169,8 @@ if [[ -f "$HOME/.zshrc.local" ]]; then
     source "$HOME/.zshrc.local"
 fi
 
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/jvargas/.docker/completions $fpath)
-autoload -Uz compinit
-compinit
-# End of Docker CLI completions
-
-export PATH="$PATH:/opt/homebrew/opt/curl/bin"
 
 eval "$(direnv hook zsh)"
+
+# OpenClaw Completion
+[ -f '/Users/afromankenobi/.openclaw/completions/openclaw.zsh' ] && source '/Users/afromankenobi/.openclaw/completions/openclaw.zsh'

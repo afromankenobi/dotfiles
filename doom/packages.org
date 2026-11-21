@@ -1,14 +1,16 @@
 #+title: Packages
-#+property: header-args:emacs-lisp :tangle packages.el :comments link
+#+property: header-args:emacs-lisp :tangle packages.el :comments no
 
 * Additional packages
 
 All packages that need to be installed via Doom's package manager.
-After modifying this file, run ~doom sync~ to install/update packages.
+This file is the source of truth for ~packages.el~.
+Run ~doom sync~ after editing it; Doom tangles this file before syncing packages.
+For tangling only, use ~C-c C-v t~. Do not edit the generated ~packages.el~.
 
 #+BEGIN_SRC emacs-lisp
-;; -*- no-byte-compile: t; -*-
-;;; $DOOMDIR/packages.el
+;;; packages.el -*- lexical-binding: t; no-byte-compile: t -*-
+;; Generated from packages.org; edit that file instead.
 
 ;; To install a package with Doom you must declare them here and run 'doom sync'
 ;; on the command line, then restart Emacs for the changes to take effect -- or
@@ -65,6 +67,7 @@ GitHub Copilot and Claude Code IDE integration for AI-assisted coding.
 
 #+BEGIN_SRC emacs-lisp
 (package! copilot
+  :disable t
   :recipe (:host github :repo "copilot-emacs/copilot.el" :files ("*.el")))
 (package! claude-code-ide
   :recipe (:host github :repo "manzaltu/claude-code-ide.el"))
@@ -112,3 +115,16 @@ Directory-specific environment variable management with direnv.
 (package! envrc)
 #+END_SRC
 
+
+** Now i'm a SAP guy (?)
+
+#+begin_src  emacs-lisp
+(package! abap-mode
+  :recipe (:host github :repo "qianmarv/sap-abap-mode"))
+#+end_src
+
+** Document Viewing
+
+#+begin_src emacs-lisp
+(package! djvu)
+#+end_src

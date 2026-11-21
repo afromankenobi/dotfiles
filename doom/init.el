@@ -1,5 +1,16 @@
 ;;; init.el -*- lexical-binding: t; -*-
 
+;; Keep native compilation enabled with bounded background concurrency.
+(setq native-comp-jit-compilation t
+      native-comp-async-jobs-number 1)
+
+;; Run after Doom's literate hook so its CLI restart has already happened.
+(defun my/tangle-packages-h ()
+  (unless (+literate-tangle (doom-user-dir "packages.org")
+                            (doom-user-dir "packages.el") doom-user-dir)
+    (error "Failed to tangle packages.org")))
+(add-hook 'doom-before-sync-hook #'my/tangle-packages-h 10)
+
 ;; This file controls what Doom modules are enabled and what order they load
 ;; in. Remember to run 'doom sync' after modifying it!
 

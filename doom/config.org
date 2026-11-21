@@ -205,6 +205,7 @@ I'm experimenting with Copilot. Not so good yet but i will keep trying:
 
 #+BEGIN_SRC emacs-lisp
 (use-package! copilot
+  :disabled t
   :hook (prog-mode . copilot-mode)
   :bind (:map copilot-completion-map
               ("<tab>" . 'copilot-accept-completion)
@@ -320,15 +321,16 @@ I use ~corfu~ and i need to add the ~cape-dict~ to the ~completion-at-point-func
 
 ;; Configure dictionary completion with Corfu
 (after! corfu
-  (setq corfu-auto t) ;; Enable auto completion
+  (setq corfu-auto t
+        corfu-auto-prefix 3) ;; Avoid work on very short prefixes
   (setq corfu-preview-current t)
 
   ;; Enable dictionary completion with Cape
   (use-package! cape
     :after corfu
     :config
-    ;; Add cape-dict to completion-at-point-functions
-    (add-to-list 'completion-at-point-functions #'cape-dict)
+    ;; Keep dictionary completion in text modes; scan only this buffer for words.
+    (setq cape-dabbrev-buffer-function #'current-buffer)
 
     ;; Set dictionary file path (adjust if needed)
     (setq cape-dict-file "/usr/share/dict/words") ;; Change your dictionary path here depending on your OS
@@ -373,10 +375,10 @@ I use ~corfu~ and i need to add the ~cape-dict~ to the ~completion-at-point-func
    +default/search-notes-for-symbol-at-point
    +default/search-emacsd
    ;; Set to show the preview at point
-   :preview-key '(:debounce 0.1 any))
+   :preview-key '(:debounce 0.35 any))
 
   ;; Configure preview display
-  (setq consult-preview-key 'any       ;; Show preview on any key
+  (setq consult-preview-key '(:debounce 0.35 any) ;; Wait before opening previews
         consult-preview-max-count 10   ;; Preview up to 10 candidates
         consult-preview-max-size 2048  ;; Preview files up to 2MB
         consult-narrow-key "<"         ;; Narrow results with
@@ -430,20 +432,9 @@ I discovered this and love it!
 #+begin_src emacs-lisp
 (use-package! gptel
  :config
- (setq! gptel-api-key (getenv "OPENAI_API_KEY"))
- (gptel-make-ollama "Ollama"
-             :host "mac-mini-de-jorge.dala-altered.ts.net:11434"
-             :stream t
-             :models '(DeepSeek-R1:latest))
+ (gptel-make-openai-oauth "OpenAI-sub")
  (gptel-make-gemini "Gemini" :key (getenv "GEMINI_API_KEY") :stream t)
- (gptel-make-kagi "Kagi" :key (getenv "KAGI_API_TOKEN"))
- (gptel-make-anthropic "Claude" :stream t :key (getenv "CLAUDE_API_TOKEN"))
- (gptel-make-anthropic "Claude-thinking"
-  :key (getenv "CLAUDE_API_TOKEN")
-  :stream t
-  :models '(claude-opus-4-1-sonnet-20250805 claude-sonnet-4-20250514 claude-3-7-sonnet-20250219)
-  :request-params '(:thinking (:type "enabled")))
- (gptel-make-gh-copilot "Copilot"))
+ (gptel-make-kagi "Kagi" :key (getenv "KAGI_API_TOKEN")))
 #+end_src
 
 * Org-reveal
@@ -472,3 +463,8 @@ I discovered this and love it!
 (evil-set-initial-state 'bubbles-mode 'emacs)
  #+end_src
  
+*  Enable SAP ABAP mode
+
+#+begin_src  emacs-lisp
+(use-package! abap-mode :mode "\\.abap\\'")
+#+end_src
