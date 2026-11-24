@@ -59,30 +59,40 @@ cp ~/dotfiles/zsh/zshrc.local.example ~/.zshrc.local
 source ~/.zshrc
 ```
 
-#### asdf
+#### Shared runtime defaults
 
-[asdf](https://asdf-vm.com/) is a version manager for multiple languages/tools. The configuration includes:
-- `tool-versions`: Defines which versions to use globally
-- `default-*` files: Auto-install packages when new versions are installed
+Use asdf on macOS and mise on Linux. Both read the same `~/.tool-versions`, so edit `asdf/tool-versions` once when changing a shared pin. A project's own `.tool-versions` can select a different version.
+
+On a fresh machine, run this from the repository root. If a destination already exists, check where it points before replacing it.
 
 ```bash
-# Symlink asdf configuration
-ln -sf ~/dotfiles/asdf/tool-versions ~/.tool-versions
-
-# Symlink default package files (creates ~/.default-* files)
-ln -sf ~/dotfiles/asdf/default-cargo-crates ~/.default-cargo-crates
-ln -sf ~/dotfiles/asdf/default-elixir-packages ~/.default-elixir-packages
-ln -sf ~/dotfiles/asdf/default-gems ~/.default-gems
-ln -sf ~/dotfiles/asdf/default-golang-packages ~/.default-golang-packages
-ln -sf ~/dotfiles/asdf/default-npm-packages ~/.default-npm-packages
-ln -sf ~/dotfiles/asdf/default-python-packages ~/.default-python-packages
-
-# Install versions defined in .tool-versions
-# This will auto-install missing plugins and then install the versions
-asdf install
+ln -s "$PWD/asdf/tool-versions" "$HOME/.tool-versions"
+for file in "$PWD"/asdf/default-*; do
+    ln -s "$file" "$HOME/.${file##*/}"
+done
 ```
 
-**Note:** The `default-*` files automatically install packages whenever you install a new version of that language. For example, `default-gems` installs Ruby gems automatically when you run `asdf install ruby <version>`.
+##### macOS with asdf
+
+Keep the asdf plugin and shims configured in `zsh/zshrc`. With the relevant asdf plugins installed, run `asdf current` to inspect the pins and `asdf install` to install the versions requested in the current directory. Each language plugin determines which default-package files it supports.
+
+##### Linux with mise
+
+Omarchy already activates mise in Bash. On another Linux Bash setup, add `eval "$(mise activate bash)"` to `~/.bashrc` once. Keep the macOS asdf shell setup on the Mac. mise recognizes asdf's `nodejs` key as `node`. [mise's asdf compatibility guide](https://mise.jdx.dev/dev-tools/comparison-to-asdf.html)
+
+```bash
+cd ~
+mise ls --current node ruby    # Check the requested version and its source file
+mise install --dry-run node    # Preview one runtime from the active config
+mise install node              # Install it
+mise exec -- node --version    # Verify the executable
+```
+
+If Ruby shows `~/.config/mise/config.toml` as its source, a Linux-specific entry such as `ruby = "latest"` takes precedence over the shared home pin. To opt back into the shared version, remove just that entry with `mise unuse --global --no-prune ruby`, then run `mise install ruby`. Other global tools and installed Ruby versions are preserved.
+
+**Default packages.** On new runtime installs, mise's built-in Node, Ruby, and Python backends can read the linked `~/.default-npm-packages`, `~/.default-gems`, and `~/.default-python-packages`. Go expects a different filename. On Linux, link the existing list once with `ln -s ~/.default-golang-packages ~/.default-go-packages`. These lists apply at install time. mise documents this support as deprecated. [mise settings reference](https://mise.jdx.dev/configuration/settings.html)
+
+The built-in Rust and Elixir backends do not automatically consume this repo's `default-cargo-crates` or `default-elixir-packages`. For Rust, the three listed tools are rustup components. With the desired Rust toolchain active, run `rustup component add rust-analyzer clippy rustfmt`. For Elixir, provision ElixirLS separately for your editor.
 
 #### Tmux
 
