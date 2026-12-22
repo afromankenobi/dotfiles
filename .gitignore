@@ -8,6 +8,7 @@
 # Ignore backup files
 *~
 *.bak
+doom/*.bak-*
 *.backup
 
 # Ignore environment specific files
