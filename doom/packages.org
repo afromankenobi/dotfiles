@@ -63,14 +63,12 @@ For tangling only, use ~C-c C-v t~. Do not edit the generated ~packages.el~.
 
 ** AI & Code Assistance
 
-GitHub Copilot and Claude Code IDE integration for AI-assisted coding.
+Configuration for GPTel and GitHub Copilot.
 
 #+BEGIN_SRC emacs-lisp
 (package! copilot
   :disable t
   :recipe (:host github :repo "copilot-emacs/copilot.el" :files ("*.el")))
-(package! claude-code-ide
-  :recipe (:host github :repo "manzaltu/claude-code-ide.el"))
 (package! gptel :recipe (:nonrecursive t))
 #+END_SRC
 

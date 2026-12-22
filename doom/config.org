@@ -415,18 +415,6 @@ I discovered this and love it!
     (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter)))
 #+END_SRC
 
-* Claude code (!!!)
-
-#+begin_src emacs-lisp
-(after! claude-code-ide
-  ; :bind (map :leader
-  ;            (:prefix ("c" . "code")
-  ;             :desc "Open claude-code" "C" #'claude-code-ide-menu)
-  ;            )
-  :config
-  (claude-code-ide-emacs-tools-setup)) ; Optionally enable Emacs MCP tools
-#+end_src
-
 * GPTel
 
 #+begin_src emacs-lisp
