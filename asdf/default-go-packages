@@ -1,4 +1,4 @@
-# Go packages installed automatically with each new Go version via asdf
+# Go packages installed automatically with each new Go version
 # One package per line (use full go install paths)
 golang.org/x/tools/gopls@latest
 github.com/golangci/golangci-lint/cmd/golangci-lint@latest

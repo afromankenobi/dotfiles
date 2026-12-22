@@ -90,7 +90,7 @@ mise exec -- node --version    # Verify the executable
 
 If Ruby shows `~/.config/mise/config.toml` as its source, a Linux-specific entry such as `ruby = "latest"` takes precedence over the shared home pin. To opt back into the shared version, remove just that entry with `mise unuse --global --no-prune ruby`, then run `mise install ruby`. Other global tools and installed Ruby versions are preserved.
 
-**Default packages.** On new runtime installs, mise's built-in Node, Ruby, and Python backends can read the linked `~/.default-npm-packages`, `~/.default-gems`, and `~/.default-python-packages`. Go expects a different filename. On Linux, link the existing list once with `ln -s ~/.default-golang-packages ~/.default-go-packages`. These lists apply at install time. mise documents this support as deprecated. [mise settings reference](https://mise.jdx.dev/configuration/settings.html)
+**Default packages.** On new runtime installs, mise's built-in Node, Ruby, and Python backends can read the linked `~/.default-npm-packages`, `~/.default-gems`, and `~/.default-python-packages`. The loop above also links `asdf/default-go-packages` to `~/.default-go-packages` for Go. These lists apply at install time. mise documents this support as deprecated. [mise settings reference](https://mise.jdx.dev/configuration/settings.html)
 
 The built-in Rust and Elixir backends do not automatically consume this repo's `default-cargo-crates` or `default-elixir-packages`. For Rust, the three listed tools are rustup components. With the desired Rust toolchain active, run `rustup component add rust-analyzer clippy rustfmt`. For Elixir, provision ElixirLS separately for your editor.
 
