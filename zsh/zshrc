@@ -57,7 +57,6 @@ plugins=(
     # Terminal enhancements
     colorize
     eza
-    # fzf
     zsh-interactive-cd
     tmux
     zoxide
