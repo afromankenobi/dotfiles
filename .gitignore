@@ -3,7 +3,6 @@
 *.local.*
 
 # Exceptions to the ignore rules
-!CLAUDE.md
 !*.local.example
 
 # Ignore backup files

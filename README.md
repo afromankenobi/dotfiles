@@ -200,7 +200,6 @@ brew bundle cleanup --file=Brewfile --force
 
 ## Documentation
 
-- `CLAUDE.md`: Guidance for AI assistants working with this codebase
 - `RATIONALE.md`: Explains the design decisions and organization principles
 - `Brewfile`: Complete snapshot of all Homebrew packages
 - `Brewfile.minimal`: Essential packages for dotfiles functionality
