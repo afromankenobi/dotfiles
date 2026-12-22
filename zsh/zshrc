@@ -168,7 +168,5 @@ if [[ -f "$HOME/.zshrc.local" ]]; then
 fi
 
 
-eval "$(direnv hook zsh)"
-
 # OpenClaw Completion
 [ -f '/Users/afromankenobi/.openclaw/completions/openclaw.zsh' ] && source '/Users/afromankenobi/.openclaw/completions/openclaw.zsh'
