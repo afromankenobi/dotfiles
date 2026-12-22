@@ -172,3 +172,6 @@ fi
 [ -f '/Users/afromankenobi/.openclaw/completions/openclaw.zsh' ] && source '/Users/afromankenobi/.openclaw/completions/openclaw.zsh'
 
 source <(camel completion)
+
+# Added by Antigravity CLI installer
+export PATH="/Users/afromankenobi/.local/bin:$PATH"
