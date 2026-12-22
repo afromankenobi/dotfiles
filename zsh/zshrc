@@ -170,3 +170,5 @@ fi
 
 # OpenClaw Completion
 [ -f '/Users/afromankenobi/.openclaw/completions/openclaw.zsh' ] && source '/Users/afromankenobi/.openclaw/completions/openclaw.zsh'
+
+source <(camel completion)
