@@ -61,7 +61,7 @@ source ~/.zshrc
 
 #### Shared runtime defaults
 
-Use asdf on macOS and mise on Linux. Both read the same `~/.tool-versions`, so edit `asdf/tool-versions` once when changing a shared pin. A project's own `.tool-versions` can select a different version.
+I use mise on macOS and Linux. Both machines read `~/.tool-versions`, so I edit `asdf/tool-versions` once to change a shared pin. A project can override it with its own `.tool-versions`.
 
 On a fresh machine, run this from the repository root. If a destination already exists, check where it points before replacing it.
 
@@ -72,13 +72,13 @@ for file in "$PWD"/asdf/default-*; do
 done
 ```
 
-##### macOS with asdf
+##### macOS with mise
 
-Keep the asdf plugin and shims configured in `zsh/zshrc`. With the relevant asdf plugins installed, run `asdf current` to inspect the pins and `asdf install` to install the versions requested in the current directory. Each language plugin determines which default-package files it supports.
+I load mise through the Oh My Zsh `mise` plugin. In `zsh/zshrc`, I set `MISE_DATA_DIR` and `MISE_CACHE_DIR` to directories under `/Volumes/External/mise` on my external SSD. Adjust those paths if your drive is mounted elsewhere.
 
 ##### Linux with mise
 
-Omarchy already activates mise in Bash. On another Linux Bash setup, add `eval "$(mise activate bash)"` to `~/.bashrc` once. Keep the macOS asdf shell setup on the Mac. mise recognizes asdf's `nodejs` key as `node`. [mise's asdf compatibility guide](https://mise.jdx.dev/dev-tools/comparison-to-asdf.html)
+Omarchy already activates mise in Bash. On another Linux Bash setup, add `eval "$(mise activate bash)"` to `~/.bashrc` once. mise recognizes asdf's `nodejs` key as `node`. [mise's asdf compatibility guide](https://mise.jdx.dev/dev-tools/comparison-to-asdf.html)
 
 ```bash
 cd ~

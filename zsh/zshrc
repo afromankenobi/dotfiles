@@ -15,13 +15,17 @@ export FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
 # Zoxide configuration (directory jumping)
 export ZOXIDE_CMD_OVERRIDE="cd"
 
+# Mise default dirs
+export MISE_DATA_DIR="/Volumes/External/mise/data"
+export MISE_CACHE_DIR="/Volumes/External/mise/cache"
+
 # Oh-My-Zsh plugins grouped by purpose
 plugins=(
     # Package managers
-    asdf
     brew
     bundler
     gem
+    mise
 
     # Languages & frameworks
     ruby
@@ -99,11 +103,6 @@ export PATH=~/.npm-global/bin:$PATH
 export PATH=~/.cabal/bin/:$PATH
 export PATH="$PATH:$HOME/.dotnet/tools"
 export PATH="$(brew --prefix)/opt/sqlite/bin:$PATH"
-
-# ASDF version manager
-export ASDF_DATA_DIR="$HOME/.asdf"
-export PATH="$ASDF_DATA_DIR/shims:$PATH"
-. ~/.asdf/plugins/java/set-java-home.zsh
 
 # Haskell
 [ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env" # ghcup-env
