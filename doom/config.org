@@ -248,6 +248,45 @@ I'm experimenting with Copilot. Not so good yet but i will keep trying:
   (add-to-list 'eglot-server-programs
                '((elixir-mode elixir-ts-mode heex-ts-mode) . ("elixir-ls")))
 
+  ;; TypeScript 7 provides its own LSP server instead of tsserver.js.
+  (defclass my-eglot-tsc (eglot-lsp-server) ())
+
+  ;; Keep the native server's file watches inside the project.
+  (cl-defmethod eglot-register-capability :around
+    ((_server my-eglot-tsc) (_method (eql workspace/didChangeWatchedFiles))
+     _id &rest _params)
+    (let ((eglot-watch-files-outside-project-root nil))
+      (cl-call-next-method)))
+
+  ;; Send the current workspace settings when tsc asks for them.
+  (cl-defmethod eglot-register-capability
+    ((server my-eglot-tsc) (_method (eql workspace/didChangeConfiguration))
+     _id &rest _params)
+    (eglot-signal-didChangeConfiguration server))
+
+  ;; Close tsc's stdin after Eglot sends exit so the stdio reader can finish.
+  (cl-defmethod jsonrpc-shutdown :before
+    ((server my-eglot-tsc) &optional _cleanup _async)
+    (when (jsonrpc-running-p server)
+      (ignore-errors (process-send-eof (jsonrpc--process server)))))
+
+  (defun my-eglot-tsc-contact (_interactive project)
+    "Prefer native tsc unless the project supplies a legacy tsserver."
+    (let ((default-directory (project-root project)))
+      (when-let* (((not (file-remote-p default-directory)))
+                  ((not (file-exists-p "node_modules/typescript/lib/tsserver.js")))
+                  (tsc (executable-find "tsc"))
+                  (version (ignore-errors (car (process-lines tsc "--version"))))
+                  ((>= (string-to-number (string-remove-prefix "Version " version)) 7)))
+        (list 'my-eglot-tsc tsc "--lsp" "--stdio"))))
+
+  ;; Keep Eglot's language IDs, JSON precedence and fallback server.
+  (when-let* ((entry (seq-find (lambda (entry)
+                                 (and (listp (car entry))
+                                      (assq 'typescript-mode (car entry))))
+                               eglot-server-programs)))
+    (add-function :before-until (cdr entry) #'my-eglot-tsc-contact))
+
   ;; Avoid symlinks crash
   (setq find-file-visit-truename t)
 
