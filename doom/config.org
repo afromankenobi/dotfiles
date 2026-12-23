@@ -16,6 +16,12 @@ Some of these must be set before packages load.
 (setq gc-cons-threshold 100000000);;
 (setq read-process-output-max (* 10 1024 1024))  ; 10MB, helps large JSON
 
+;; Load Projectile before the first client frame initializes its workspace.
+;; Its compiled constants contain shared objects that need reader labels.
+(when (daemonp)
+  (let ((read-circle t))
+    (require 'projectile)))
+
 ;; ACP to use agent-shell
 (require 'acp)
 (require 'agent-shell)
