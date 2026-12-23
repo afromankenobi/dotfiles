@@ -252,12 +252,7 @@ I'm experimenting with Copilot. Not so good yet but i will keep trying:
   (setq find-file-visit-truename t)
 
   ;; Ruby LSP
-  (add-to-list 'eglot-server-programs '((ruby-mode ruby-ts-mode) "ruby-lsp"))
-
-  ;; Markdown AI (?)
-  (add-to-list 'eglot-server-programs '(markdown-mode . ("marksman")))
-  (add-hook 'markdown-mode-hook #'eglot-ensure)
-)
+  (add-to-list 'eglot-server-programs '((ruby-mode ruby-ts-mode) "ruby-lsp")))
 #+END_SRC
 
 * 1Password
