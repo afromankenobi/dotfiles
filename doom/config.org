@@ -244,13 +244,9 @@ I'm experimenting with Copilot. Not so good yet but i will keep trying:
 
 #+BEGIN_SRC emacs-lisp
 (after! eglot
-  ;; Elixir LSP
+  ;; The Elixir module starts Eglot through its +lsp hook.
   (add-to-list 'eglot-server-programs
-               `(elixir-mode . ,(eglot-alternatives
-                               '(("nextls" "--stdio")
-                                 ("~/code/elixir-ls/language_server.sh")))))
-  ;; This is optional. It automatically runs `M-x eglot` for you whenever you are in `elixir-mode`:
-  (add-hook 'elixir-mode-hook 'eglot-ensure)
+               '((elixir-mode elixir-ts-mode heex-ts-mode) . ("elixir-ls")))
 
   ;; Avoid symlinks crash
   (setq find-file-visit-truename t)
